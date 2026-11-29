@@ -51,7 +51,10 @@ def test_ask_followup_appends_instead_of_overwriting(monkeypatch):
 
 
 def test_evaluation_result_requires_followup_suggestions():
-    base = dict(score=7, is_correct=True, feedback="ok", suggested_answer="a", suggested_points=["p"])
+    base = dict(
+        score=7, is_correct=True, feedback="ok", suggested_answer="a", suggested_points=["p"],
+        weakness_categories=[], criterion_scores=[],
+    )
     with pytest.raises(ValidationError):
         EvaluationResult(**base)
     result = EvaluationResult(**base, followup_suggestions=[{"question": "q?", "suggested_answer": "a"}])

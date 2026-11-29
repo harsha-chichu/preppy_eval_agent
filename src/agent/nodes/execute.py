@@ -5,6 +5,7 @@ from src.config.client import call_structured_llm
 from src.config.constants import CONTENT_WEIGHT
 from src.config.tracing import traced_node
 from src.prompts import EXECUTE_PROMPT
+from src.weaknesses import normalise_result, render_categories
 
 
 @traced_node("score-answer")
@@ -25,10 +26,12 @@ def execute_node(state: AgentState) -> dict:
         answer_words=rubric.answer_words,
         answer_style=rubric.answer_style,
         key_points=rubric.key_points,
+        categories=render_categories(),
     )
     # Room for the suggested answer on top of feedback (and the follow-up note);
     # Gemini's thinking tokens count toward this limit too.
     result = call_structured_llm(prompt, EvaluationResult, name="score-answer", max_tokens=6000)
+    result = normalise_result(result, rubric)
     if not (result.suggested_answer or "").strip() or not result.suggested_points:
         logger.warning(
             "execute_node: no suggested answer (followup=%s, points=%d)",

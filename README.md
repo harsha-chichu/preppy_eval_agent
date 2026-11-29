@@ -78,6 +78,8 @@ What each status means:
   - `score` (0–10)
   - `is_correct`, `feedback`
   - `strengths`, `weaknesses`
+  - `weakness_categories`: one category per weakness, in the same order, from a fixed list (`no_tradeoffs`, `missing_edge_cases`, `vague_no_example`, `poor_structure`, `no_reasoning`, `shallow`, `factual_error`, `off_question`, `missing_impact`, `other`; definitions in `src/weaknesses.py`). The web app counts them across answers to find a user's habits.
+  - `criterion_scores`: `[{ name, score }]`, a 0–10 score per rubric criterion, in rubric order with the rubric's exact names. Unknown names are dropped and scores clamped (`normalise_result` in `src/weaknesses.py`).
   - `followup_evaluation`
   - **`suggested_answer`** and **`suggested_points`**, which are always present
   - and, for voice answers, `communication_evaluation` and `overall_score`
