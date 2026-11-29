@@ -64,6 +64,10 @@ _SERDE = JsonPlusSerializer(
         _state.CommunicationEvaluation,
         _state.AudioAnalysis,
         _state.EvaluationResult,
+        _state.WeaknessCategory,
+        _state.CriterionScore,
+        _state.FollowupTurn,
+        _state.FollowupSuggestion,
         _state.ReviewResult,
     ]
 )

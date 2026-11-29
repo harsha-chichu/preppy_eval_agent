@@ -25,6 +25,13 @@ Return JSON matching the EvaluationResult schema:
 - feedback: specific, actionable feedback grounded in the rubric
 - strengths: list of concrete strengths
 - weaknesses: list of concrete weaknesses, judged at this difficulty
+- weakness_categories: one category per weakness, in the same order (an empty
+  list if there are no weaknesses). Pick the closest one from:
+{categories}
+- criterion_scores: one entry per rubric criterion above, in the same order,
+  with the criterion name copied exactly and a 0-10 score for how well the
+  answer meets that criterion at this difficulty. score should be roughly the
+  weighted average of these.
 - followup_evaluation: if follow-ups are listed above, a short note on what the
   answers added or failed to add (a skipped follow-up added nothing); otherwise null
 - suggested_answer: a model answer to the question at {difficulty} difficulty,

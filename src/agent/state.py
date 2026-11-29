@@ -117,12 +117,43 @@ def render_followups(followups: list[FollowupTurn]) -> str:
     return "\n".join(lines) + "\n"
 
 
+class WeaknessCategory(str, Enum):
+    """A fixed, domain-agnostic label for each weakness, so the web app can spot habits across answers.
+
+    The web app keeps the same list (LMS_UI ``WEAKNESS_CATEGORIES``); add a value there too.
+    Definitions for the prompt live in ``src/weaknesses.py``.
+    """
+
+    no_tradeoffs = "no_tradeoffs"
+    missing_edge_cases = "missing_edge_cases"
+    vague_no_example = "vague_no_example"
+    poor_structure = "poor_structure"
+    no_reasoning = "no_reasoning"
+    shallow = "shallow"
+    factual_error = "factual_error"
+    off_question = "off_question"
+    missing_impact = "missing_impact"
+    other = "other"
+
+
+class CriterionScore(BaseModel):
+    name: str = Field(..., description="A rubric criterion's name, copied exactly")
+    score: float = Field(..., description="0-10: how well the answer meets this criterion at this difficulty")
+
+
 class EvaluationResult(BaseModel):
     score: float = Field(..., ge=0, le=10, description="Score out of 10 for the response")
     is_correct: bool = Field(..., description="Whether the response is considered correct")
     feedback: str = Field(..., description="Detailed feedback on the user's response")
     strengths: list[str] = Field(default_factory=list, description="Strengths identified in the response")
     weaknesses: list[str] = Field(default_factory=list, description="Weaknesses identified in the response")
+    # Required so the structured output always carries them (see suggested_answer below).
+    weakness_categories: list[WeaknessCategory] = Field(
+        ..., description="One category per item in weaknesses, in the same order; empty if there are none"
+    )
+    criterion_scores: list[CriterionScore] = Field(
+        ..., description="One 0-10 score per rubric criterion, in rubric order, names copied exactly"
+    )
     evaluation_plan_used: Optional[EvaluationPlan] = None
     followup_evaluation: Optional[str] = Field(
         default=None, description="Evaluation specifically for the followup answer, if provided"
