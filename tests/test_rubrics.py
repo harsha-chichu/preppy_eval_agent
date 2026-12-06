@@ -1,4 +1,4 @@
-"""Rubric registry: every LMS domain has its own rubric (no silent fallback to ``general``).
+"""Rubric registry: every BePrep domain has its own rubric (no silent fallback to ``general``).
 
 Run:  uv run pytest tests
 """
@@ -8,10 +8,10 @@ import pytest
 from src.agent.state import Difficulty
 from src.rubrics import DOMAINS, fetch_rubric
 
-LMS_DOMAINS = ["ai-ml", "data-science", "backend", "frontend", "system-design", "behavioral", "finance-accounting"]
+APP_DOMAINS = ["ai-ml", "data-science", "backend", "frontend", "system-design", "behavioral", "finance-accounting"]
 
 
-@pytest.mark.parametrize("domain", LMS_DOMAINS)
+@pytest.mark.parametrize("domain", APP_DOMAINS)
 @pytest.mark.parametrize("level", list(Difficulty))
 def test_every_lms_domain_has_its_own_rubric(domain, level):
     rubric = fetch_rubric(domain, level)

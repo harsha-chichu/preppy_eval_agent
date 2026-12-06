@@ -1,6 +1,6 @@
-# preppy eval agent
+# BePrep eval agent
 
-The evaluation agent behind the [LMS web app](https://github.com/harsha-chichu/LMS_UI). For each interview answer it:
+The evaluation agent behind the [BePrep web app](https://github.com/harsha-chichu/LMS_UI). For each interview answer it:
 - decides whether to ask a follow-up
 - scores the answer against a per-domain rubric
 - writes feedback, strengths and weaknesses

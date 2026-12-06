@@ -11,7 +11,7 @@ The same rubric is used to score the answer and is served by ``GET /rubrics``
 so the web app can show candidates how they'll be scored before they start.
 The model never invents a rubric; it only applies this one.
 
-Domain keys match the LMS web app (``ai-ml``, ``data-science``, ``backend``,
+Domain keys match the BePrep web app (``ai-ml``, ``data-science``, ``backend``,
 ``frontend``, ``system-design``, ``behavioral``, ``finance-accounting``). The older keys (``ai``, ``ml``,
 ``ai system design``, ``ml system design``, ``general``) still work.
 """
@@ -323,7 +323,7 @@ _DOMAINS: dict[str, list[tuple[str, dict[Difficulty, tuple[float, str]]]]] = {
     ],
 }
 
-# Older keys that share a rubric with an LMS domain.
+# Older keys that share a rubric with a BePrep domain.
 _ALIASES = {"ai": "ai-ml"}
 
 DOMAINS: list[str] = list(_DOMAINS)
