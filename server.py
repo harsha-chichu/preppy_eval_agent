@@ -1,4 +1,4 @@
-"""HTTP wrapper around the evaluation agent, used by the BePrep web app.
+"""HTTP wrapper around the evaluation agent, used by the BeePrep web app.
 
 Run:  uv run uvicorn server:app --host 127.0.0.1 --port 8000
 
