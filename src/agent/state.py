@@ -214,7 +214,7 @@ class AgentState(BaseModel):
     input: UserInput
     user_id: Optional[str] = Field(
         default=None,
-        description="Opaque caller-provided user identifier (e.g. the BePrep account id), attached to Langfuse traces",
+        description="Opaque caller-provided user identifier (e.g. the BeePrep account id), attached to Langfuse traces",
     )
 
     # transcribe stage (voice answers only; no-op for typed answers)

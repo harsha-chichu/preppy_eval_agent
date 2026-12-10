@@ -1,4 +1,4 @@
-"""Rubric registry: every BePrep domain has its own rubric (no silent fallback to ``general``).
+"""Rubric registry: every BeePrep domain has its own rubric (no silent fallback to ``general``).
 
 Run:  uv run pytest tests
 """
