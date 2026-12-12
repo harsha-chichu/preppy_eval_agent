@@ -29,20 +29,27 @@ def followup_gate_node(state: AgentState) -> dict:
         logger.info("followup_gate_node: no follow-up possible, proceeding to scoring.")
         return {"rubric": rubric, "awaiting_followup_answer": False}
 
+    # A blank answer (e.g. a silent recording) has nothing to clarify: a follow-up
+    # would only re-ask the question. Score it as it is.
+    if not (state.input.user_response or "").strip():
+        logger.info("followup_gate_node: blank answer, proceeding to scoring.")
+        return {"rubric": rubric, "awaiting_followup_answer": False}
+
     prompt = FOLLOWUP_PROMPT.format(
         actual_question=state.input.actual_question,
         user_response=state.input.user_response or "",
-        prior_followup=prior,
+        prior_followup=prior.strip() or "(none)",
         rubric=rubric.render(),
     )
     decision = call_structured_llm(prompt, FollowupDecision, name="decide-followup")
 
-    if decision.should_ask_followup and state.iteration < state.max_iterations:
+    question = (decision.suggested_followup_question or "").strip()
+    if decision.should_ask_followup and question and state.iteration < state.max_iterations:
         logger.info("followup_gate_node: follow-up required.")
         return {
             "rubric": rubric,
             "followup_decision": decision,
-            "followup_question": decision.suggested_followup_question,
+            "followup_question": question,
             "awaiting_followup_answer": True,
         }
 
