@@ -49,11 +49,14 @@ class EvaluationPlan(BaseModel):
 
 
 class FollowupDecision(BaseModel):
+    # ``reason`` comes first so the model justifies its call before committing to it.
+    reason: str = Field(..., description="Why the answer is or is not scorable as it stands")
     should_ask_followup: bool = Field(
         ..., description="True if user_response is incomplete/ambiguous and needs probing before scoring"
     )
-    reason: str
-    suggested_followup_question: Optional[str] = None
+    suggested_followup_question: Optional[str] = Field(
+        default=None, description="One short, neutral question when asking; null otherwise"
+    )
 
 
 class CommunicationEvaluation(BaseModel):
